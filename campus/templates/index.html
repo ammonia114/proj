@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1730">
+  <meta name="description" content="杭州电子科技大学绍兴校区寻物、招领和交接平台">
+  <title>{% if admin %}管理后台 - {% endif %}校园失物招领</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1730'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Crect x='8' y='8' width='16' height='16' rx='1.5'/%3E%3Cpath d='M12 4v4M20 4v4M12 24v4M20 24v4M4 12h4M4 20h4M24 12h4M24 20h4'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='3.6' fill='none' stroke='%234c8dff' stroke-width='2'/%3E%3Cpath d='M17.8 17.8l3 3' stroke='%234c8dff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  {% if not admin %}<link rel="stylesheet" href="/static/entry.css">{% endif %}
+  <script type="importmap">{"imports":{"three":"/static/vendor/three/build/three.module.js","three/addons/":"/static/vendor/three/examples/jsm/"}}</script>
+</head>
+<body{% if not admin %} class="entry-blocked"{% endif %}>
+  {% if not admin %}{% include "entry.html" %}{% endif %}
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      {% if not admin %}
+      <details class="account-menu" id="account-menu">
+        <summary id="account-toggle"><span class="account-icon" aria-hidden="true">#</span><span id="identity">账号</span><span class="chevron" aria-hidden="true"></span></summary>
+        <div class="menu-panel">
+          <a href="#profile">账号设置</a><a href="#private">私信 <span id="private-unread" class="badge" hidden></span></a>
+          <a href="#favorites">我的收藏</a><a href="#my-items">我的发布</a><a href="#claims">我的认领</a>
+        </div>
+      </details>
+      {% endif %}
+      <a class="brand" href="{% if admin %}/{% else %}#publish{% endif %}">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="16" height="16" rx="1.5"/><path d="M12 3v5M20 3v5M12 24v5M20 24v5M3 12h5M3 20h5M24 12h5M24 20h5"/></g>
+          <circle cx="15" cy="15" r="3.6" fill="none" stroke="#4c8dff" stroke-width="1.9"/><path d="M17.8 17.8l2.9 2.9" stroke="#4c8dff" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+        <span>校园失物招领</span>
+      </a>
+      {% if not admin %}
+      <nav aria-label="主导航" class="primary-nav" id="primary-nav">
+        <a href="#publish" data-nav="publish">物品信息输入</a>
+        <a href="#found" data-nav="found">招领</a>
+        <a href="#lost" data-nav="lost">寻物</a>
+        <a href="#chat" data-nav="chat">公共聊天</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </nav>
+      {% endif %}
+      <div class="masthead-extra">{% if admin %}<a href="/">返回站点</a>{% else %}<button type="button" class="map-button" id="open-map">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.5 4.8l5-2 5 2 5-2v12.4l-5 2-5-2-5 2zM7.5 2.8v12.4M12.5 4.8v12.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="label">校园地图</span></button>{% endif %}</div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <main id="main" class="shell content" tabindex="-1" aria-busy="true"><div class="empty">正在打开站点…</div></main>
+  <footer class="footer"><div class="shell footer-inner"><span>杭州电子科技大学绍兴校区</span><a href="{% if admin %}/{% else %}/admin{% endif %}">{% if admin %}返回网站{% else %}管理后台{% endif %}</a></div></footer>
+  <button type="button" class="mention-widget" id="mention-widget" hidden><strong>@</strong>提及<span id="mention-count" class="badge" hidden></span></button>
+  <dialog id="dialog"><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  {% if admin %}<noscript><p class="shell">请启用 JavaScript 使用本站。</p></noscript>{% endif %}
+  <script type="module" src="/static/{% if admin %}admin-ui{% else %}app{% endif %}.js"></script>
+</body>
+</html>

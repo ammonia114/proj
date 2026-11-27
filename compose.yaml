@@ -1,0 +1,61 @@
+name: hdu-campus-lost-found
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+services:
+  app:
+    image: ${CAMPUS_IMAGE:-hdu-campus-lost-found:local}
+    build: .
+    env_file: .env
+    environment:
+      APP_ENV: production
+      TRUST_CADDY_PROXY: "1"
+      DATA_DIR: /var/lib/campus
+      BACKUP_DIR: /var/backups/campus
+    volumes:
+      - type: bind
+        source: ./data
+        target: /var/lib/campus
+      - type: bind
+        source: ./backups
+        target: /var/backups/campus
+      - type: bind
+        source: ./.env
+        target: /run/campus/config.env
+        read_only: true
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=96m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    logging: *logging
+  caddy:
+    image: caddy:2.10.2-alpine
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+    logging: *logging
+volumes:
+  caddy-data:
+  caddy-config:

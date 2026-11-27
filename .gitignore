@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.venv/
+__pycache__/
+*.py[cod]
+data/
+backups/
+node_modules/
+.deploy.lock
+.rollback-snapshot

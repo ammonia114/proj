@@ -1,0 +1,10 @@
+.env
+.venv
+.git
+__pycache__
+**/__pycache__
+data
+backups
+tests
+.deploy.lock
+.rollback-snapshot
